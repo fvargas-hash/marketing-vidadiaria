@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing en mi vida diaria</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1b4d; --violet:#6c4cf1; --pink:#ff4f9a; --mint:#16b996; --sun:#ffc83d;
+  --bg:#f5f3ff; --card:#ffffff; --muted:#5d5a7a;
+}
+*{box-sizing:border-box}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55}
+.topbar{background:linear-gradient(120deg,var(--ink),var(--violet));color:#fff;padding:.9rem 0}
+.topbar h1{font-size:1.15rem;font-weight:700;margin:0}
+.topbar small{opacity:.8}
+.dots{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.dot{border:0;border-radius:2rem;padding:.35rem .9rem;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.15);color:#fff;transition:.25s}
+.dot:hover{background:rgba(255,255,255,.3)}
+.dot.on{background:var(--sun);color:var(--ink)}
+.slide{display:none;padding:2rem 0 1rem}
+.slide.active{display:block}
+.banner{width:100%;height:clamp(150px,28vw,260px);object-fit:cover;border-radius:1.4rem;margin-bottom:1.2rem;box-shadow:0 8px 24px rgba(31,27,77,.15)}
+.post .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.post .pic.has{padding:0;height:190px}
+.hero{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.hero .big{font-size:3.4rem;line-height:1;background:var(--card);border-radius:1.4rem;padding:.9rem 1.1rem;box-shadow:0 6px 0 var(--violet)}
+.hero h2{font-weight:800;font-size:clamp(1.5rem,4vw,2.3rem);margin:0}
+.hero p{margin:.2rem 0 0;color:var(--muted)}
+.tile{background:var(--card);border-radius:1.2rem;padding:1.1rem;height:100%;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--violet)}
+.tile .ico{font-size:2rem}
+.tile h3{font-size:1.02rem;font-weight:700;margin:.4rem 0 .25rem}
+.tile p{font-size:.92rem;color:var(--muted);margin:0}
+.panel{background:var(--card);border-radius:1.4rem;padding:1.5rem;box-shadow:0 8px 24px rgba(31,27,77,.08)}
+.panel h3{font-weight:700;font-size:1.2rem}
+.tool{border-top:6px solid var(--pink)}
+.tool.mint{border-top-color:var(--mint)}
+.tool.sun{border-top-color:var(--sun)}
+.tool.violet{border-top-color:var(--violet)}
+.reflex{background:var(--ink);color:#fff;border-radius:1.2rem;padding:1.2rem 1.4rem}
+.reflex strong{color:var(--sun)}
+.btn-brand{background:var(--violet);color:#fff;border:0;border-radius:.8rem;font-weight:600;padding:.6rem 1.2rem;transition:transform .15s,background .2s}
+.btn-brand:hover{background:#573ad6;color:#fff;transform:scale(1.04)}
+.btn-pink{background:var(--pink)}.btn-pink:hover{background:#e63b86}
+.btn-mint{background:var(--mint)}.btn-mint:hover{background:#0f9d7f}
+.form-control,.form-select{border-radius:.8rem;border:2px solid #e3dfff}
+.form-control:focus,.form-select:focus{border-color:var(--violet);box-shadow:0 0 0 .2rem rgba(108,76,241,.2)}
+.total{font-size:1.9rem;font-weight:800;color:var(--violet)}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:.8rem;padding:.5rem .8rem;margin-bottom:.4rem}
+.msg{background:linear-gradient(120deg,#fff0f7,#efeaff);border-radius:1rem;padding:1.1rem;font-size:1.1rem;font-weight:600;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center}
+.post{background:#fff;border:2px solid #e3dfff;border-radius:1.2rem;overflow:hidden}
+.post .pic{background:linear-gradient(135deg,var(--pink),var(--sun));font-size:3.5rem;text-align:center;padding:1.2rem}
+.chip{display:inline-block;background:#ece8ff;color:var(--violet);font-weight:600;font-size:.8rem;border-radius:2rem;padding:.2rem .7rem;margin:.15rem}
+.bar{height:14px;border-radius:1rem;background:#e3dfff;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--mint);transition:width .5s}
+.result-box{border-radius:1rem;padding:1rem;background:#e8fbf6;border:2px dashed var(--mint)}
+.result-box.loss{background:#fff0f3;border-color:var(--pink)}
+.nav-bottom{position:sticky;bottom:0;background:rgba(245,243,255,.95);backdrop-filter:blur(6px);padding:.8rem 0;margin-top:1.5rem;border-top:2px solid #e3dfff}
+.nav-bottom .btn{min-width:130px}
+.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:576px){.hero{flex-direction:column;text-align:center}.nav-bottom .btn{min-width:110px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div><h1>🛍️ Marketing en mi vida diaria</h1><small>Descubre cómo el marketing está en todo lo que haces</small></div>
+    <nav class="dots" id="dots" aria-label="Diapositivas"></nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- DIAPOSITIVA 1 -->
+<section class="slide active" data-title="1. Gastos" data-img="imagenes/gastos.jpg" data-alt="Gastos">
+  <div class="hero"><div class="big">💸</div><div><h2>Marketing y gastos diarios</h2><p>Cada anuncio busca que gastes. Conocer sus trucos te ayuda a decidir mejor.</p></div></div>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="tile"><div class="ico">🏷️</div><h3>Descuentos</h3><p>“50% en la segunda pieza”: parece ahorro, pero también te hace llevar más.</p></div></div>
+    <div class="col-6 col-lg-3"><div class="tile"><div class="ico">🎁</div><h3>Promociones</h3><p>El 2x1 del cine o las “compra y llévate gratis” invitan a comprar sin planear.</p></div></div>
+    <div class="col-6 col-lg-3"><div class="tile"><div class="ico">💲</div><h3>Precios psicológicos</h3><p>$99.90 se siente más barato que $100. Es un truco muy común.</p></div></div>
+    <div class="col-6 col-lg-3"><div class="tile"><div class="ico">📺</div><h3>Publicidad</h3><p>Colores, música y celebridades hacen que recuerdes la marca al comprar.</p></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="panel tool h-100">
+        <h3>🧮 Mi calculadora de gastos</h3>
+        <p class="text-muted small">Anota lo que gastas en el día y mira cuánto suma.</p>
+        <div class="row g-2 mb-2">
+          <div class="col-sm-6"><input id="gConcepto" class="form-control" placeholder="Concepto (ej. Café)" maxlength="40" aria-label="Concepto"></div>
+          <div class="col-6 col-sm-3"><input id="gMonto" type="number" min="0.01" step="0.01" class="form-control" placeholder="$ Monto" aria-label="Monto"></div>
+          <div class="col-6 col-sm-3"><button class="btn btn-brand w-100" id="gAdd">Agregar</button></div>
+        </div>
+        <div id="gError" class="text-danger small mb-2" role="alert"></div>
+        <div id="gLista"></div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div><span class="text-muted small">Total registrado</span><div class="total" id="gTotal">$0.00</div></div>
+          <button class="btn btn-outline-secondary btn-sm" id="gClear">Vaciar lista</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="reflex h-100">
+        <h3 class="h5">💭 Comprar con conciencia</h3>
+        <p class="mb-2">Antes de pagar, hazte tres preguntas:</p>
+        <p class="mb-1">1. ¿Lo <strong>necesito</strong> o solo me lo vendieron bien?</p>
+        <p class="mb-1">2. ¿Lo compraría sin el descuento?</p>
+        <p class="mb-0">3. ¿Cabe en mi presupuesto de hoy?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAPOSITIVA 2 -->
+<section class="slide" data-title="2. Autocuidado" data-img="imagenes/autocuidado.jpg" data-alt="Autocuidado">
+  <div class="hero"><div class="big">🧴</div><div><h2>Marketing y autocuidado</h2><p>Jabón, shampoo, snacks saludables… las marcas venden también cómo quieres sentirte.</p></div></div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="tile"><div class="ico">🧼</div><h3>Cuidado personal</h3><p>“Piel suave todo el día”: un anuncio de crema promete confianza, no solo hidratación.</p></div></div>
+    <div class="col-md-4"><div class="tile"><div class="ico">💚</div><h3>Emociones positivas</h3><p>Sonrisas, colores suaves y frases como “te lo mereces” conectan con tus emociones.</p></div></div>
+    <div class="col-md-4"><div class="tile"><div class="ico">🧘</div><h3>Campañas de bienestar</h3><p>Apps de meditación, marcas de agua o ropa deportiva: invitan a moverte y descansar.</p></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="panel tool mint h-100 text-center">
+        <h3>✨ Generador de mensajes positivos</h3>
+        <p class="text-muted small">Una frase para empezar mejor tu día.</p>
+        <div class="msg mb-3" id="mensaje" aria-live="polite">Presiona el botón para recibir tu mensaje</div>
+        <button class="btn btn-brand btn-mint" id="btnMsg">Dame un mensaje</button>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="reflex h-100">
+        <h3 class="h5">🔎 ¿Este anuncio aporta valor?</h3>
+        <p class="mb-1">✔ Dice <strong>qué hace</strong> el producto con claridad.</p>
+        <p class="mb-1">✔ No te hace sentir mal contigo para venderte algo.</p>
+        <p class="mb-1">✔ Muestra ingredientes o resultados reales.</p>
+        <p class="mb-0">✘ Sospecha si promete cambios “mágicos” o instantáneos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAPOSITIVA 3 -->
+<section class="slide" data-title="3. Redes sociales" data-img="imagenes/redes.jpg" data-alt="Redes sociales">
+  <div class="hero"><div class="big">📱</div><div><h2>Marketing en redes sociales</h2><p>Un video de 15 segundos puede hacer que quieras algo que no pensabas comprar.</p></div></div>
+  <div class="row g-3 mb-4">
+    <div class="col-lg-4">
+      <div class="post h-100">
+        <div class="pic" id="postPic" data-img="imagenes/publicacion.jpg">🧁</div>
+        <div class="p-3">
+          <strong>@dulce.rincon</strong>
+          <p class="small mb-2">“Hoy estrenamos cupcakes de fresa 🍓 ¡Pídelos hoy y llévate uno gratis!”</p>
+          <span class="chip">Imagen</span><span class="chip">Emoción</span><span class="chip">Oferta</span>
+          <button class="btn btn-sm btn-pink btn-brand mt-2 w-100" id="btnLike">❤️ Me gusta <span id="likes">128</span></button>
+          <p class="small text-muted mt-2 mb-0" id="likeTxt">Mira cómo un “me gusta” sube la popularidad de la publicación.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="row g-3">
+        <div class="col-sm-6"><div class="tile"><div class="ico">📸</div><h3>Instagram</h3><p>Fotos y reels cuidados, historias con descuentos y colaboraciones con creadores.</p></div></div>
+        <div class="col-sm-6"><div class="tile"><div class="ico">🎵</div><h3>TikTok</h3><p>Videos cortos con tendencias y música que hacen viral un producto.</p></div></div>
+        <div class="col-sm-6"><div class="tile"><div class="ico">💬</div><h3>Facebook y WhatsApp</h3><p>Grupos, catálogos y mensajes directos para vender a vecinos y conocidos.</p></div></div>
+        <div class="col-sm-6"><div class="tile"><div class="ico">🎯</div><h3>¿Por qué funciona?</h3><p>Imágenes que llaman la atención, videos que cuentan historias y mensajes que provocan emociones.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel tool violet">
+    <h3>✍️ Generador de textos publicitarios</h3>
+    <div class="row g-2 mb-2">
+      <div class="col-md-4"><label class="form-label small fw-semibold" for="cProd">Producto o negocio</label><input id="cProd" class="form-control" placeholder="Ej. Pastelería Luna" maxlength="40"></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold" for="cTipo">Tipo de publicación</label>
+        <select id="cTipo" class="form-select"><option value="">Elige una opción</option><option value="promo">Promoción</option><option value="insp">Inspiración</option><option value="test">Testimonio</option><option value="cta">Llamado a la acción</option></select></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold" for="cEmo">Emoción</label>
+        <select id="cEmo" class="form-select"><option value="">Elige una opción</option><option value="alegria">Alegría</option><option value="urgencia">Urgencia</option><option value="sorpresa">Sorpresa</option></select></div>
+    </div>
+    <div id="cError" class="text-danger small mb-2" role="alert"></div>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button class="btn btn-brand" id="cGen">Generar texto</button>
+      <button class="btn btn-outline-secondary" id="cCopy">Copiar</button>
+    </div>
+    <div class="msg" id="cOut" aria-live="polite">Tu texto aparecerá aquí</div>
+  </div>
+</section>
+
+<!-- DIAPOSITIVA 4 -->
+<section class="slide" data-title="4. Emprendimiento" data-img="imagenes/emprendimiento.jpg" data-alt="Emprendimiento">
+  <div class="hero"><div class="big">🚀</div><div><h2>Marketing y emprendimiento</h2><p>Tener un buen producto no basta: hay que lograr que la gente lo conozca.</p></div></div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="tile"><div class="ico">🌮</div><h3>Pequeños negocios</h3><p>Un puesto de tacos, una tienda de pulseras o clases de dibujo: todos necesitan clientes.</p></div></div>
+    <div class="col-md-4"><div class="tile"><div class="ico">🤝</div><h3>Conoce a tu cliente</h3><p>Pregunta qué le gusta, cuánto puede pagar y dónde te buscaría. Así promocionas mejor.</p></div></div>
+    <div class="col-md-4"><div class="tile"><div class="ico">📊</div><h3>Costo, precio y ganancia</h3><p>Ganancia = precio de venta − costo. Si el precio no cubre el costo, pierdes dinero.</p></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="panel tool sun h-100">
+        <h3>💰 Calculadora de precios y ganancias</h3>
+        <div class="row g-2 mb-2">
+          <div class="col-sm-4"><label class="form-label small fw-semibold" for="pCosto">Costo por producto</label><input id="pCosto" type="number" min="0" step="0.01" class="form-control" placeholder="$ 0.00"></div>
+          <div class="col-sm-4"><label class="form-label small fw-semibold" for="pPrecio">Precio de venta</label><input id="pPrecio" type="number" min="0" step="0.01" class="form-control" placeholder="$ 0.00"></div>
+          <div class="col-sm-4"><label class="form-label small fw-semibold" for="pUnid">Unidades (opcional)</label><input id="pUnid" type="number" min="1" step="1" class="form-control" placeholder="1"></div>
+        </div>
+        <div id="pError" class="text-danger small mb-2" role="alert"></div>
+        <div class="d-flex gap-2 mb-3"><button class="btn btn-brand" id="pCalc">Calcular</button><button class="btn btn-outline-secondary" id="pClear">Limpiar</button></div>
+        <div class="result-box" id="pOut">Ingresa el costo y el precio para ver tu ganancia.</div>
+        <div class="bar mt-3" aria-hidden="true"><span id="pBar" style="width:0"></span></div>
+        <div class="small text-muted mt-1">La barra muestra qué parte del precio es ganancia.</div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="reflex h-100">
+        <h3 class="h5">💡 ¿Por qué importa el marketing?</h3>
+        <p class="mb-2">Sin marketing, tu producto puede ser excelente y <strong>nadie lo sabrá</strong>.</p>
+        <p class="mb-2">Con marketing, tienes clientes, un precio justo y una marca que la gente recuerda.</p>
+        <p class="mb-0">Empieza pequeño: una buena foto, un precio claro y un mensaje honesto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="nav-bottom">
+  <div class="container d-flex justify-content-between align-items-center">
+    <button class="btn btn-outline-dark" id="prev">← Anterior</button>
+    <span class="small fw-semibold" id="counter">1 / 4</span>
+    <button class="btn btn-brand" id="next">Siguiente →</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){return document.getElementById(id);};
+  var money = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'});
+
+  /* ---------- Navegación ---------- */
+  var slides = document.querySelectorAll('.slide');
+  var dotsBox = $('dots');
+  var current = 0;
+  slides.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.className = 'dot'; b.type = 'button'; b.textContent = s.dataset.title;
+    b.addEventListener('click', function(){ go(i); });
+    dotsBox.appendChild(b);
+  });
+  function go(n){
+    if(n<0 || n>=slides.length || n===current) return;
+    var dir = n > current ? 'animate__fadeInRight' : 'animate__fadeInLeft';
+    slides[current].classList.remove('active');
+    var s = slides[n];
+    s.classList.remove('animate__animated','animate__fadeInRight','animate__fadeInLeft');
+    void s.offsetWidth;
+    s.classList.add('active','animate__animated',dir);
+    current = n;
+    update();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function update(){
+    $('counter').textContent = (current+1)+' / '+slides.length;
+    $('prev').disabled = current===0;
+    $('next').disabled = current===slides.length-1;
+    dotsBox.querySelectorAll('.dot').forEach(function(d,i){ d.classList.toggle('on', i===current); });
+  }
+  $('prev').addEventListener('click', function(){ go(current-1); });
+  $('next').addEventListener('click', function(){ go(current+1); });
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='select') return;
+    if(e.key==='ArrowRight') go(current+1);
+    if(e.key==='ArrowLeft') go(current-1);
+  });
+
+  /* ---------- Imágenes (si no existen, se queda el emoji) ---------- */
+  slides.forEach(function(sl){
+    var src = sl.dataset.img; if(!src) return;
+    var im = new Image();
+    im.onload = function(){
+      im.className = 'banner'; im.alt = sl.dataset.alt || '';
+      sl.insertBefore(im, sl.firstChild);
+    };
+    im.src = src;
+  });
+  var pp = $('postPic');
+  if(pp){
+    var pi = new Image();
+    pi.onload = function(){ pp.textContent=''; pi.alt='Publicación de ejemplo'; pp.appendChild(pi); pp.classList.add('has'); };
+    pi.src = pp.dataset.img;
+  }
+  update();
+
+  function pulse(el,anim){
+    el.classList.remove('animate__animated',anim);
+    void el.offsetWidth;
+    el.classList.add('animate__animated',anim);
+  }
+
+  /* ---------- Diapositiva 1: gastos ---------- */
+  var gastos = [];
+  function pintarGastos(){
+    var box = $('gLista'); box.textContent = '';
+    if(!gastos.length){
+      var p = document.createElement('p'); p.className='text-muted small'; p.textContent='Aún no hay gastos. Agrega el primero.'; box.appendChild(p);
+    }
+    gastos.forEach(function(g,i){
+      var row = document.createElement('div'); row.className='item animate__animated animate__fadeIn';
+      var t = document.createElement('span'); t.textContent = g.c+' — '+money.format(g.m);
+      var x = document.createElement('button'); x.type='button'; x.className='btn btn-sm btn-outline-danger'; x.textContent='✕'; x.setAttribute('aria-label','Quitar '+g.c);
+      x.addEventListener('click', function(){ gastos.splice(i,1); pintarGastos(); });
+      row.appendChild(t); row.appendChild(x); box.appendChild(row);
+    });
+    var total = gastos.reduce(function(a,g){return a+g.m;},0);
+    $('gTotal').textContent = money.format(total);
+    pulse($('gTotal'),'animate__pulse');
+  }
+  function agregarGasto(){
+    var c = $('gConcepto').value.trim();
+    var m = parseFloat($('gMonto').value);
+    var err = $('gError');
+    if(!c){ err.textContent='Escribe el concepto del gasto.'; return; }
+    if(isNaN(m) || m<=0){ err.textContent='Ingresa un monto mayor a cero.'; return; }
+    if(m>1000000){ err.textContent='El monto es demasiado grande.'; return; }
+    err.textContent='';
+    gastos.push({c:c,m:Math.round(m*100)/100});
+    $('gConcepto').value=''; $('gMonto').value=''; $('gConcepto').focus();
+    pintarGastos();
+  }
+  $('gAdd').addEventListener('click', agregarGasto);
+  $('gMonto').addEventListener('keydown', function(e){ if(e.key==='Enter') agregarGasto(); });
+  $('gClear').addEventListener('click', function(){ gastos=[]; $('gError').textContent=''; pintarGastos(); });
+  pintarGastos();
+
+  /* ---------- Diapositiva 2: mensajes ---------- */
+  var frases = [
+    'Hoy mereces tomarte un respiro. 🌿','Cuidarte no es egoísmo, es necesario. 💚','Un paso pequeño también es avanzar. 👣',
+    'Tu valor no depende de lo que compras. ✨','Descansar también es ser productivo. 😴','Sonríe: lo estás haciendo mejor de lo que crees. 😊',
+    'Escucha a tu cuerpo, él sabe lo que necesita. 🧘','Elige lo que de verdad te hace bien. 💫','Hoy es un buen día para empezar de nuevo. 🌅'
+  ];
+  var ultima = -1;
+  $('btnMsg').addEventListener('click', function(){
+    var i; do { i = Math.floor(Math.random()*frases.length); } while(i===ultima);
+    ultima = i;
+    var m = $('mensaje'); m.textContent = frases[i];
+    pulse(m,'animate__bounceIn');
+  });
+
+  /* ---------- Diapositiva 3: likes y copies ---------- */
+  var likes = 128, liked = false;
+  $('btnLike').addEventListener('click', function(){
+    liked = !liked; likes += liked ? 1 : -1;
+    $('likes').textContent = likes;
+    $('likeTxt').textContent = liked ? '¡Más me gusta, más personas la ven! Así crece el alcance.' : 'Mira cómo un “me gusta” sube la popularidad de la publicación.';
+    pulse($('btnLike'),'animate__heartBeat');
+  });
+  var copies = {
+    promo:{alegria:'🎉 ¡Celebra con {p}! Hoy tienes 20% de descuento. ¡Disfrútalo con una sonrisa! 😄',
+           urgencia:'⏰ ¡Solo hoy! {p} con 20% de descuento. Quedan pocas piezas, ¡no te lo pierdas!',
+           sorpresa:'😲 ¡Sorpresa! {p} tiene un descuento que no esperabas. Entra y descúbrelo.'},
+    insp:{alegria:'✨ Cada día es una buena razón para sonreír. {p} te acompaña a empezarlo con alegría.',
+          urgencia:'🔥 Tu momento es ahora. No esperes más para empezar: {p} te impulsa a lograrlo.',
+          sorpresa:'🌟 A veces lo mejor llega cuando menos lo esperas. Con {p} descubre de qué eres capaz.'},
+    test:{alegria:'💬 “Desde que uso {p}, mis días son más felices.” — Cliente real 😊',
+          urgencia:'💬 “Lo pedí a tiempo y me encantó {p}. ¡Se acaba rápido!” — Cliente real ⏳',
+          sorpresa:'💬 “No esperaba tanto de {p}, ¡me sorprendió muchísimo!” — Cliente real 😮'},
+    cta:{alegria:'👉 ¡Únete a la alegría de {p}! Escríbenos y haz tu pedido hoy. 🎈',
+         urgencia:'🚨 ¡Última oportunidad! Pide {p} ahora, antes de que se agote.',
+         sorpresa:'🎁 Abre tu mensaje y descubre {p}: ¡tu sorpresa te espera! Haz tu pedido.'}
+  };
+  var textoActual = '';
+  $('cGen').addEventListener('click', function(){
+    var p = $('cProd').value.trim(), t = $('cTipo').value, e = $('cEmo').value, err = $('cError');
+    if(!p){ err.textContent='Escribe el nombre de tu producto o negocio.'; return; }
+    if(!t){ err.textContent='Elige el tipo de publicación.'; return; }
+    if(!e){ err.textContent='Elige una emoción.'; return; }
+    err.textContent='';
+    textoActual = copies[t][e].replace('{p}', p);
+    var out = $('cOut'); out.textContent = textoActual;
+    pulse(out,'animate__fadeInUp');
+  });
+  $('cCopy').addEventListener('click', function(){
+    var err = $('cError');
+    if(!textoActual){ err.textContent='Primero genera un texto para copiarlo.'; return; }
+    err.textContent='';
+    var btn = $('cCopy');
+    function ok(){ btn.textContent='¡Copiado!'; setTimeout(function(){ btn.textContent='Copiar'; },1500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(textoActual).then(ok, function(){ err.textContent='No se pudo copiar. Selecciona el texto manualmente.'; });
+    } else { err.textContent='Tu navegador no permite copiar. Selecciona el texto manualmente.'; }
+  });
+
+  /* ---------- Diapositiva 4: precios y ganancias ---------- */
+  function calcular(){
+    var c = parseFloat($('pCosto').value), p = parseFloat($('pPrecio').value);
+    var uRaw = $('pUnid').value.trim(), u = uRaw==='' ? 1 : parseInt(uRaw,10);
+    var err = $('pError'), out = $('pOut'), bar = $('pBar');
+    if(isNaN(c) || c<0){ err.textContent='Ingresa un costo válido (0 o más).'; return; }
+    if(isNaN(p) || p<=0){ err.textContent='Ingresa un precio de venta mayor a cero.'; return; }
+    if(isNaN(u) || u<1){ err.textContent='Las unidades deben ser 1 o más.'; return; }
+    err.textContent='';
+    var g = p-c, margen = g/p*100, total = g*u;
+    out.classList.toggle('loss', g<0);
+    out.textContent='';
+    var l1 = document.createElement('div'); l1.innerHTML = 'Ganancia por producto: <strong></strong>'; l1.querySelector('strong').textContent = money.format(g);
+    var l2 = document.createElement('div'); l2.textContent = 'Margen: '+margen.toFixed(1)+'% del precio';
+    var l3 = document.createElement('div'); l3.textContent = 'Ganancia por '+u+' unidad'+(u>1?'es':'')+': '+money.format(total);
+    out.appendChild(l1); out.appendChild(l2); out.appendChild(l3);
+    if(g<0){ var w=document.createElement('div'); w.className='mt-2 fw-semibold'; w.textContent='⚠️ Estás perdiendo dinero: sube el precio o baja el costo.'; out.appendChild(w); }
+    else if(g===0){ var z=document.createElement('div'); z.className='mt-2 fw-semibold'; z.textContent='Solo recuperas el costo, sin ganancia.'; out.appendChild(z); }
+    bar.style.width = Math.max(0,Math.min(100,margen))+'%';
+    pulse(out,'animate__fadeIn');
+  }
+  $('pCalc').addEventListener('click', calcular);
+  ['pCosto','pPrecio','pUnid'].forEach(function(id){ $(id).addEventListener('keydown', function(e){ if(e.key==='Enter') calcular(); }); });
+  $('pClear').addEventListener('click', function(){
+    ['pCosto','pPrecio','pUnid'].forEach(function(id){ $(id).value=''; });
+    $('pError').textContent=''; $('pBar').style.width='0';
+    var o=$('pOut'); o.classList.remove('loss'); o.textContent='Ingresa el costo y el precio para ver tu ganancia.';
+  });
+})();
+</script>
+</body>
+</html>
